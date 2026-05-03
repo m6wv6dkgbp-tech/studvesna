@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport">
+content="width=device-width, initial-scale=1.0">
+       <title>Студенческая весна - заставка</title>
+       <style>
+           * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+           }
+
+           body {
+               background: white;
+               font-family: 'TildaSans' , 'Arial' , sans-serif;
+               overflow: hidden
+           }
+             
+        .screen-1 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: zoomToCenter 1.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            animation-delay: 2s;
+            z-index: 10;
+        }
+
+        
+        .tape-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .tape-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        
+        .disc-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 160px;
+            height: 160px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, #2c3e50, #1a1a2e);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px #ecf0f1, 0 0 0 10px #bdc3c7;
+            animation: spinDisc 1s linear infinite;
+        }
+
+        .disc-overlay::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            background: #e74c3c;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 0 3px white;
+        }
+
+        @keyframes spinDisc {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes zoomToCenter {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(12);
+                opacity: 0;
+            }
+        }
+
+        
+        .screen-2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #dcd0ff, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 3.5s;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 0 20px #9b59b6;
+            letter-spacing: 4px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpTitle 1s forwards;
+            animation-delay: 4s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUpTitle {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        .screen-3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 0;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 5s;
+        }
+
+        .phone-img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 40px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1: магнитофон + вращающийся диск -->
+    <div class="screen-1">
+        <div class="tape-container">
+            <img class="tape-image" src="C:\Users\Acer\Downloads\FullSizeRender (1).jpg" alt="Магнитофон">
+            <div class="disc-overlay"></div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: градиент + надпись -->
+    <div class="screen-2">
+        <div class="title">
+            СТУДЕНЧЕСКАЯ<br>ВЕСНА 2026
+        </div>
+    </div>
+
+    <!-- ЭКРАН 3: финальная картинка телефона -->
+    <div class="screen-3">
+        <!-- ⬇️ ТВОЯ КАРТИНКА ТЕЛЕФОНА -->
+        <img class="phone-img" src="C:\Users\Acer\Downloads\FullSizeRender (2).jpg" alt="Телефон">
+    </div>
+
+</body>
+</html>
